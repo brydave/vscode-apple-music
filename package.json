@@ -1,0 +1,48 @@
+{
+  "name": "vscode-music",
+  "displayName": "VS Code Music",
+  "description": "A small Apple Music player inside VS Code (macOS only).",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:vscode-music.openPlayer",
+    "onView:vscodeMusic.playerView"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscode-music.openPlayer",
+        "title": "Music: Focus Apple Music Sidebar Player"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vscodeMusic",
+          "title": "Music",
+          "icon": "media/music.svg"
+        }
+      ]
+    },
+    "views": {
+      "vscodeMusic": [
+        {
+          "type": "webview",
+          "id": "vscodeMusic.playerView",
+          "name": "Apple Music Player"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "lint": "echo \"No lint configured\"",
+    "test": "echo \"No tests configured\""
+  }
+}
